@@ -1,0 +1,271 @@
+.tasks-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.task-section {
+  margin-bottom: 8px;
+}
+
+.task-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 6px 0;
+  user-select: none;
+}
+
+.task-count {
+  font-size: 0.75rem;
+  margin-left: auto;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-empty {
+  font-size: 0.8rem;
+  padding: 10px 0;
+  text-align: center;
+  opacity: 0.5;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--gray-950);
+  border: 1px solid var(--gray-850);
+  border-radius: 16px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.task-item:hover {
+  background: var(--gray-900);
+  border-color: var(--gray-800);
+}
+
+.task-item.completed {
+  opacity: 0.4;
+  background: transparent;
+}
+
+.task-item.completed .task-name {
+  text-decoration: line-through;
+  color: var(--gray-500);
+}
+
+.task-checkbox {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border: 2px solid var(--gray-700) !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.task-checkbox.checked {
+  border-color: var(--color-accent) !important;
+  background: var(--color-accent) !important;
+  color: #000 !important;
+}
+
+.task-checkbox:hover {
+  border-color: var(--gray-500) !important;
+}
+
+.task-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.task-name {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.task-pomodoros {
+  font-size: var(--text-xs);
+  opacity: 0.8;
+}
+
+.task-edit-input {
+  background: var(--gray-900);
+  border: 1px solid var(--gray-700);
+  border-radius: 8px;
+  color: var(--color-text-primary);
+  padding: 8px 12px;
+  font-size: var(--text-base);
+  outline: none;
+  width: 100%;
+  font-family: var(--font-primary);
+}
+
+.task-delete {
+  background: transparent !important;
+  border: none !important;
+  color: var(--gray-600);
+  padding: 8px !important;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s;
+}
+
+.task-item:hover .task-delete {
+  opacity: 1;
+}
+
+.task-delete:hover {
+  color: var(--color-accent) !important;
+}
+
+/* Add Task */
+.add-task-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  border: 1px dashed var(--gray-800);
+  border-radius: 16px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  font-weight: 500;
+  margin-top: 10px;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.add-task-btn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--gray-500);
+  background: var(--gray-950);
+}
+
+.add-task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--gray-950);
+  border: 1px solid var(--gray-850);
+  border-radius: 20px;
+  margin-top: 10px;
+}
+
+.add-task-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  padding: 12px 16px;
+  font-size: 1rem;
+  outline: none;
+  width: 100%;
+}
+
+.add-task-input:focus {
+  border-color: var(--color-accent);
+}
+
+.add-task-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-task-option {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-task-option label {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+.pomodoro-picker,
+.category-picker {
+  display: flex;
+  gap: 6px;
+}
+
+.pomodoro-pick,
+.cat-pick {
+  padding: 6px 14px !important;
+  font-size: 0.8rem !important;
+  min-width: auto;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.pomodoro-pick.active,
+.cat-pick.active {
+  background: var(--color-text-primary) !important;
+  color: var(--color-bg) !important;
+  border-color: var(--color-text-primary) !important;
+}
+
+.add-task-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.add-task-actions button {
+  flex: 1;
+}
+
+/* Confetti */
+.confetti-container {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: var(--color);
+  border-radius: 50%;
+  animation: confetti-pop 0.8s ease-out var(--delay) forwards;
+}
+
+@keyframes confetti-pop {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(0.5);
+    opacity: 0;
+  }
+}
